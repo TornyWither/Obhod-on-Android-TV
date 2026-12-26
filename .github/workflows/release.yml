@@ -1,0 +1,21 @@
+name: Publish Obhod 1.2.0
+on:
+  push:
+    branches: [publish-obhod-120]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 20f1f32cc5fb88d89229d29befacff81591ddefc
+          persist-credentials: false
+      - run: |
+          sha256sum --check SHA256SUMS.txt
+          sha256sum ObhodTV.apk > SHA256SUMS.txt
+          gh release create v1.2.0 --verify-tag --prerelease --title 'Obhod 1.2.0 · Android и Android TV' --notes 'Предварительная версия. На SberBox без Tor каталог TizenTube загрузился, но видео осталось на 0 секунд. Воспроизведение Twitch не подтверждено. Пять профилей, выбор адресов CDN, диагностика и дополнительные настройки приватности. YouTube без приоритета Tor. Тарификация зависит от оператора.' ObhodTV.apk SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TornyWither/Obhod-on-Android-TV
