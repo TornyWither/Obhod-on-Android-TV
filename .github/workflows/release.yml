@@ -1,0 +1,21 @@
+name: Publish Obhod 1.2.1
+on:
+  push:
+    branches: [publish-obhod-121]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 241c2bf7bc107d15efb6735b1a516afcf4feef24
+          persist-credentials: false
+      - run: |
+          sha256sum --check SHA256SUMS.txt
+          sha256sum ObhodTV.apk > SHA256SUMS.txt
+          gh release create v1.2.1 --verify-tag --latest --title 'Obhod 1.2.1 · Android и Android TV' --notes 'Исправлено автономное воспроизведение YouTube на Android TV без компьютера, ADB и Tor. Проверено на SberBox. Маршрут Twitch сохранён. Подписанный универсальный APK для ARM32 и ARM64.' ObhodTV.apk SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TornyWither/Obhod-on-Android-TV
