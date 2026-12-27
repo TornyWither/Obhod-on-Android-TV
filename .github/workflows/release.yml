@@ -1,0 +1,19 @@
+name: Publish Obhod 1.3.1
+on:
+  push:
+    branches: [release-131]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum --check SHA256SUMS.txt
+          gh release create v1.3.1 --verify-tag --latest --title 'Obhod 1.3.1 · Android и Android TV' --notes 'Обновление безопасности ядра 0.4.1. Исправлены GO-2026-6888 и GO-2026-6865. / Security update for Brotli and compress. [Проверка / Report](https://github.com/TornyWither/Obhod-on-Android-TV/blob/v1.3.1/SECURITY-AUDIT.md)' ObhodTV.apk SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TornyWither/Obhod-on-Android-TV
