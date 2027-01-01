@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TornyWither/Obhod-on-Android-TV/releases/download/v1.3.1/ObhodTV.apk"><strong>Скачать APK 1.3.1</strong></a>
+  <a href="https://github.com/TornyWither/Obhod-on-Android-TV/releases/download/v1.3.2/ObhodTV.apk"><strong>Скачать APK 1.3.2</strong></a>
   &nbsp; · &nbsp; <a href="SHA256SUMS.txt">Проверить SHA-256</a>
   &nbsp; · &nbsp; <a href="#tizentube">Настроить TizenTube</a>
 </p>
@@ -19,13 +19,13 @@
   <img src="docs/home.png" width="840" alt="Главный экран Obhod на SberBox. Слева статус VPN и счётчик трафика, справа настройки и журнал">
 </p>
 
-**[Отчёт о проверке безопасности · 27.12.2026](SECURITY-AUDIT.md)**
+**[Отчёт о проверке безопасности · 01.01.2027](SECURITY-AUDIT.md)**
 
-## Что нового в 1.3.1
+## Что нового в 1.3.2
 
-В ядре 0.4.1 обновлены Brotli и compress. Исправлены две уязвимости, которые могли привести к чрезмерному расходу памяти и аварийному завершению при распаковке данных. [Результаты проверки](SECURITY-AUDIT.md).
+Исправили загрузку YouTube без Tor. На Android 13 проверили запуск видео и перемотку в официальном приложении. Обработка Twitch осталась прежней. [Результаты проверки](SECURITY-AUDIT.md).
 
-**English** · Security update for Brotli and compress in core 0.4.1.
+**English** · Fixed YouTube playback without Tor. Playback and seeking were tested in the official YouTube app on Android 13. Twitch routing is unchanged.
 
 ### Возможности приложения
 
@@ -41,7 +41,7 @@
 
 ## Начало работы
 
-1. Скачайте [ObhodTV.apk](https://github.com/TornyWither/Obhod-on-Android-TV/releases/download/v1.3.1/ObhodTV.apk) и откройте его на устройстве. Для телевизора можно перенести APK на флешке.
+1. Скачайте [ObhodTV.apk](https://github.com/TornyWither/Obhod-on-Android-TV/releases/download/v1.3.2/ObhodTV.apk) и откройте его на устройстве. Для телевизора можно перенести APK на флешке.
 2. Запустите **Obhod**, нажмите **Подключить** и подтвердите системный запрос Android на создание VPN.
 3. Дождитесь статуса **Подключено**. Теперь можно вернуться в нужное приложение. Чтобы завершить сеанс, откройте Obhod и нажмите **Отключить**.
 
@@ -56,7 +56,7 @@
 adb install -r ObhodTV.apk
 ```
 
-Для проверки версии откройте в приложении **О приложении**. Должны отображаться Android 1.3.1 и ядро 0.4.1.
+Для проверки версии откройте в приложении **О приложении**. Должны отображаться Android 1.3.2 и ядро 0.4.1.
 
 </details>
 
@@ -70,7 +70,7 @@ YouTube и GoogleVideo сначала подключаются напрямую.
 
 ## Что изменилось с версии 1.0
 
-| | Возможности версии 1.3.1 |
+| | Возможности версии 1.3.2 |
 |---|---|
 | **Экран** | Одна колонка на узком экране и две на широком горизонтальном. Подсветка показывает, куда направлено нажатие на пульте. |
 | **Трафик** | Одновременные запросы DNS к одному имени используют общий результат. После успешных проверок интервал растёт с 3 до 15 минут. |
@@ -149,4 +149,4 @@ SHA-256 сертификата подписи основного APK
 
 ---
 
-Пакет `com.obhod.tv` · Версия `1.3.1` · Ядро `0.4.1` · [Obhod для компьютера](https://github.com/TornyWither/Obhod)
+Пакет `com.obhod.tv` · Версия `1.3.2` · Ядро `0.4.1` · [Obhod для компьютера](https://github.com/TornyWither/Obhod)
